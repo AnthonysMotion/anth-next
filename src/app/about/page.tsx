@@ -10,16 +10,6 @@ export default function AboutPage() {
 
       <section className="page-hero grid-padding">
         <div className="page-grid-2">
-          <div className="about-photo">
-            <Image
-              src="/img/img-2.png"
-              alt="Anthony Thach"
-              width={400}
-              height={500}
-              className="h-auto w-full object-cover"
-              style={{ viewTransitionName: "about-profile-photo" }}
-            />
-          </div>
           <p className="t-about self-end">
             A New Zealand-based designer and full-stack developer, crafting
             sleek digital experiences for the world&apos;s biggest and most
