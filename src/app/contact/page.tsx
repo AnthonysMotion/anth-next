@@ -1,61 +1,56 @@
-'use client';
+"use client";
 
-import Nav from '@/app/components/nav';
-import Footer from '@/app/components/Footer';
+import Nav from "@/app/components/nav";
 
-export default function Contact() {
+export default function ContactPage() {
   return (
-    <div className="w-full bg-white text-black min-h-screen">
+    <div className="page-shell t-body">
       <Nav />
 
-      {/* Hero / Contact Intro */}
-      <section className="min-h-screen flex flex-col md:flex-row px-8 py-24 md:py-32">
-        {/* Left side: Contact text */}
-        <div className="md:w-1/2 flex flex-col justify-end md:justify-center">
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
-            Get in touch.
-          </h1>
-          <p className="text-black/80 text-lg md:text-xl mb-8">
-            Whether you have a project, collaboration, or just want to say hello, 
-            feel free to drop a message below. I’ll get back to you as soon as possible.
-          </p>
+      <section className="page-hero grid-padding">
+        <div className="page-grid-2">
+          <div className="flex flex-col justify-center">
+            <h1 className="t-about mb-[var(--grid-gutter)]">Get in touch.</h1>
+            <p className="mb-[calc(var(--grid-gutter)*2)]">
+              Whether you have a project, collaboration, or just want to say
+              hello, feel free to drop a message below. I&apos;ll get back to you
+              as soon as possible.
+            </p>
 
-          {/* Contact details */}
-          <div className="flex flex-col space-y-2 text-sm md:text-base">
-            <span>Email: hello@anthonythach.com</span>
-            <span>Phone: +64 21 123 4567</span>
-            <span>Location: Auckland, New Zealand</span>
+            <div className="flex flex-col gap-2">
+              <span>
+                <a
+                  href="mailto:hello@anthonythach.com"
+                  className="link-underline hover:opacity-50 transition-opacity"
+                >
+                  hello@anthonythach.com
+                </a>
+              </span>
+              <span>Auckland, New Zealand</span>
+            </div>
           </div>
-        </div>
 
-        {/* Right side: Contact form */}
-        <div className="md:w-1/2 mt-12 md:mt-0 md:pl-12 flex flex-col justify-center">
-          <form className="flex flex-col space-y-6 w-full max-w-md">
+          <form className="flex flex-col gap-6 self-center w-full max-w-md">
             <input
               type="text"
               placeholder="Your Name"
-              className="border border-black/20 px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-black/30 transition"
+              className="form-field"
             />
             <input
               type="email"
               placeholder="Your Email"
-              className="border border-black/20 px-4 py-3 rounded-md focus:outline-none focus:ring-2 focus:ring-black/30 transition"
+              className="form-field"
             />
             <textarea
               placeholder="Your Message"
-              className="border border-black/20 px-4 py-3 rounded-md h-40 resize-none focus:outline-none focus:ring-2 focus:ring-black/30 transition"
+              className="form-field min-h-40"
             />
-            <button
-              type="submit"
-              className="bg-black text-white px-6 py-3 w-max rounded-md hover:bg-black/80 transition"
-            >
+            <button type="submit" className="form-button">
               Send Message
             </button>
           </form>
         </div>
       </section>
-
-      <Footer />
     </div>
   );
 }

@@ -1,49 +1,50 @@
-// components/Footer.tsx
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useState } from 'react';
+import Link from "next/link";
+
+const socialLinks = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/anthonythach/" },
+  { name: "X", href: "https://twitter.com/anthonysmotion" },
+  { name: "Instagram", href: "https://instagram.com/anthsvision" },
+];
 
 export default function Footer() {
-  const [hovered, setHovered] = useState<string | null>(null);
-
-  const socialLinks = [
-    { name: 'X', href: 'https://twitter.com/anthonysmotion' },
-    { name: 'LINKEDIN', href: 'https://www.linkedin.com/in/anthonythach/' },
-    { name: 'INSTAGRAM', href: 'https://instagram.com/anthsvision' },
-  ];
-
   return (
-    <footer className="w-full bg-white border-t border-gray-200 mt-12">
-      <div className="px-8 py-6 flex flex-col md:flex-row items-center justify-between">
-        {/* Copyright */}
-        <div className="text-xs font-['Fragment_Mono'] text-black/50 text-center md:text-left mb-4 md:mb-0">
-          &copy; {new Date().getFullYear()} Anthony Thach. All rights reserved.
+    <footer className="app-footer grid-padding t-body">
+      <div className="app-footer-say">
+        <p className="t-about">Let&apos;s work together.</p>
+      </div>
+
+      <div className="app-footer-data">
+        <div>
+          <p>Auckland, New Zealand</p>
+          <p>
+            <a
+              href="mailto:hello@anthonythach.com"
+              className="hover:opacity-50 transition-opacity"
+            >
+              hello@anthonythach.com
+            </a>
+          </p>
         </div>
 
-        {/* Social Links */}
-        <div className="flex space-x-6 justify-center md:justify-end">
-          {socialLinks.map((link) => {
-            const isHovered = hovered === link.name;
-            return (
-              <Link
-                key={link.name}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onMouseEnter={() => setHovered(link.name)}
-                onMouseLeave={() => setHovered(null)}
-                className={`relative font-['Fragment_Mono'] text-xs transition-colors duration-300 ${
-                  isHovered || hovered === null
-                    ? 'text-black'
-                    : 'text-black/30'
-                } hover:opacity-70`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
+        <div className="app-footer-links">
+          {socialLinks.map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline hover:opacity-50 transition-opacity"
+            >
+              {link.name}
+            </Link>
+          ))}
         </div>
+
+        <p className="app-footer-copy">
+          &copy; {new Date().getFullYear()} Anthony Thach
+        </p>
       </div>
     </footer>
   );
