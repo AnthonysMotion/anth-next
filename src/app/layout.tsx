@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Fragment_Mono } from "next/font/google";
 
 import { ViewTransitions } from "next-view-transitions";
+import ConstructionBanner from "@/app/components/ConstructionBanner";
 import Footer from "@/app/components/Footer";
 
 const geistSans = Geist({
@@ -41,6 +42,7 @@ export default function RootLayout({
         <ViewTransitions>
           {children}
           <Footer />
+          <ConstructionBanner />
         </ViewTransitions>
       </body>
     </html>

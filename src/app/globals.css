@@ -21,6 +21,7 @@
   --foreground: #171717;
   --color-blanc: #f4f3ed;
   --color-noir: #171717;
+  --banner-offset: 0px;
   --grid-columns: 12;
   --grid-gutter: 20px;
   --grid-margin: 20px;
@@ -57,6 +58,19 @@ body {
   background: var(--color-blanc);
   color: var(--color-noir);
   font: 500 normal clamp(16px, 1.11vw, 21px) / normal NeueMontreal, sans-serif;
+  padding-bottom: var(--banner-offset);
+}
+
+.about-photo {
+  max-width: 200px;
+  width: 100%;
+}
+
+.about-photo img {
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
 }
 
 .page-shell {
@@ -64,6 +78,45 @@ body {
   color: var(--color-noir);
   min-height: 100vh;
   padding-top: 5rem;
+}
+
+.construction-banner {
+  align-items: center;
+  background: var(--color-noir);
+  bottom: 0;
+  color: var(--color-blanc);
+  display: flex;
+  height: 2.75rem;
+  justify-content: center;
+  left: 0;
+  padding-inline: calc(var(--grid-margin) + 2rem);
+  position: fixed;
+  right: 0;
+  z-index: 60;
+}
+
+.construction-banner p {
+  margin: 0;
+  text-align: center;
+}
+
+.construction-banner-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.7;
+  padding: 0.25rem 0.5rem;
+  position: absolute;
+  right: var(--grid-margin);
+  transition: opacity 0.2s ease;
+}
+
+.construction-banner-close:hover {
+  opacity: 1;
 }
 
 .page-hero {
@@ -283,7 +336,7 @@ body {
   position: relative;
 }
 
-.landing-about-photo img {
+.landing-about-photo > img {
   object-fit: cover;
 }
 

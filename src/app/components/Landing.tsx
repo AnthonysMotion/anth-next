@@ -98,6 +98,7 @@ export default function Landing() {
               fill
               sizes="50vw"
               className="object-cover"
+              style={{ viewTransitionName: "landing-profile-photo" }}
             />
           </div>
         </div>

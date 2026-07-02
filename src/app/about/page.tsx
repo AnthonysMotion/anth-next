@@ -10,13 +10,14 @@ export default function AboutPage() {
 
       <section className="page-hero grid-padding">
         <div className="page-grid-2">
-          <div className="relative aspect-[4/5] w-full overflow-hidden">
+          <div className="about-photo">
             <Image
               src="/img/img-2.png"
               alt="Anthony Thach"
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              width={400}
+              height={500}
+              className="h-auto w-full object-cover"
+              style={{ viewTransitionName: "about-profile-photo" }}
             />
           </div>
           <p className="t-about self-end">
