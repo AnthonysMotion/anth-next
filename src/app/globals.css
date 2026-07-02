@@ -1,8 +1,26 @@
 @import "tailwindcss";
 
+@font-face {
+  font-display: swap;
+  font-family: NeueMontreal;
+  font-style: normal;
+  font-weight: 500;
+  src: url("/fonts/NeueMontreal-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: NeueMontreal;
+  font-style: normal;
+  font-weight: 700;
+  src: url("/fonts/NeueMontreal-Bold.woff2") format("woff2");
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --color-blanc: #f4f3ed;
+  --color-noir: #171717;
 }
 
 @theme inline {
@@ -10,6 +28,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-neue-montreal: NeueMontreal, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -68,6 +87,22 @@ body {
 
 .animate-slideDown {
   animation: slideDown 0.3s ease forwards;
+}
+
+.t-body {
+  font: 500 normal clamp(16px, 1.11vw, 21px) / normal NeueMontreal, sans-serif;
+}
+
+.t-h1 {
+  font: 700 normal clamp(10px, 8.33vw, 160px) / 0.8 NeueMontreal, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 500px) {
+  .t-h1 {
+    font: 700 normal clamp(10px, 8vw, 160px) / 0.8 NeueMontreal, sans-serif;
+  }
 }
 
 /* Global text selection styling */

@@ -16,8 +16,12 @@ export default function Nav() {
   ];
 
   return (
-    <nav className="fixed top-0 left-1/2 -translate-x-1/2 z-50 w-[100%] bg-white">
-      <div className="flex items-center justify-between px-8 py-4">
+    <nav
+      className={`fixed top-0 left-1/2 -translate-x-1/2 z-50 w-[100%] ${
+        pathname === '/' ? 'bg-[#f4f3ed]' : 'bg-white'
+      }`}
+    >
+      <div className="flex items-center justify-between px-[max(20px,1.4vw)] py-4">
         {/* Logo */}
         <Link
           href="/"
