@@ -17,11 +17,11 @@ export default function Nav() {
 
   return (
     <nav
-      className={`fixed top-0 left-1/2 -translate-x-1/2 z-50 w-[100%] ${
+      className={`fixed top-0 left-0 z-50 w-full ${
         pathname === '/' ? 'bg-[#f4f3ed]' : 'bg-white'
       }`}
     >
-      <div className="flex items-center justify-between px-[max(20px,1.4vw)] py-4">
+      <div className="grid-padding flex items-center justify-between pt-[calc(var(--grid-gutter)-0.2em)] pb-4">
         {/* Logo */}
         <Link
           href="/"

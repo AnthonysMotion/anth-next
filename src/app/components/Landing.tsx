@@ -27,53 +27,55 @@ const links = [
 
 export default function Landing() {
   return (
-    <section className="t-body min-h-screen flex flex-col bg-[#f4f3ed] text-[#171717] px-[max(20px,1.4vw)] pb-[max(20px,1.4vw)] pt-24">
-      <main className="flex-1 flex items-center justify-center">
-        <h1 className="t-h1 w-full">
-          Anthony Thach&copy; is a fullstack developer crafting sleek digital
-          experiences for ambitious brands
-        </h1>
-      </main>
+    <section className="landing-hero grid-padding t-body">
+      <div>
+        <main>
+          <h1 className="t-h1">
+            Anthony Thach&copy; is a fullstack developer crafting sleek digital
+            experiences for ambitious brands
+          </h1>
+        </main>
 
-      <footer className="grid grid-cols-2 lg:grid-cols-4 gap-x-[max(20px,1.4vw)] gap-y-12">
-        <div className="col-span-2 lg:col-span-1">
-          <p className="max-w-[22ch]">
+        <footer className="landing-grid grid">
+          <p className="col col1">
             Constantly striving to challenge myself and create seamless user
             experiences through design and development.
           </p>
-        </div>
 
-        <ul>
-          {skills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
+          <div className="col2">
+            <ul className="col col2bis">
+              {skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
 
-        <ul>
-          {clients.map((client) => (
-            <li key={client}>{client}</li>
-          ))}
-        </ul>
+            <ul className="col col3">
+              {clients.map((client) => (
+                <li key={client}>{client}</li>
+              ))}
+            </ul>
+          </div>
 
-        <ul>
-          {links.map((link) => (
-            <li key={link.name}>
-              <Link
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={
-                  link.href.startsWith("http")
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-                className="hover:opacity-50 transition-opacity"
-              >
-                {link.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </footer>
+          <ul className="col col4">
+            {links.map((link) => (
+              <li key={link.name}>
+                <Link
+                  href={link.href}
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    link.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="hover:opacity-50 transition-opacity"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </footer>
+      </div>
     </section>
   );
 }
